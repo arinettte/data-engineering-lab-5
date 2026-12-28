@@ -1,0 +1,7 @@
+LAST SEEN   TYPE     REASON      OBJECT                   MESSAGE
+6s          Normal   Scheduled   pod/lab5-low-job-66tc7   Successfully assigned lab5/lab5-low-job-66tc7 to minikube
+6s          Normal   Pulled      pod/lab5-low-job-66tc7   Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+6s          Normal   Created     pod/lab5-low-job-66tc7   Container created
+6s          Normal   Started     pod/lab5-low-job-66tc7   Container started
+2s          Normal   Preempted   pod/lab5-low-job-66tc7   Preempted by pod 0942657a-ac01-4d12-8cc9-b29b44b3c74e on node minikube
+2s          Normal   Killing     pod/lab5-low-job-66tc7   Stopping container worker

@@ -1,0 +1,42 @@
+namespace/lab5-quota created
+resourcequota/lab5-budget created
+pod/lab5-quota-a created
+pod/lab5-quota-a condition met
+t=3s | Первый Pod принят: requests.cpu = 700m
+Name:            lab5-budget
+Namespace:       lab5-quota
+Resource         Used   Hard
+--------         ----   ----
+limits.cpu       700m   2
+limits.memory    128Mi  1Gi
+pods             1      2
+requests.cpu     700m   1
+requests.memory  64Mi   512Mi
+Error from server (Forbidden): error when creating "outputs/lab5-quota-b.manifest.yaml": pods "lab5-quota-b" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=700m, used: requests.cpu=700m, limited: requests.cpu=1
+t=4s | Второй Pod отклонён: quota exceeded
+NAME           READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+lab5-quota-a   1/1     Running   0          2s    10.244.0.28   minikube   <none>           <none>
+pod "lab5-quota-a" deleted from lab5-quota namespace
+Name:            lab5-budget
+Namespace:       lab5-quota
+Resource         Used  Hard
+--------         ----  ----
+limits.cpu       0     2
+limits.memory    0     1Gi
+pods             0     2
+requests.cpu     0     1
+requests.memory  0     512Mi
+pod/lab5-quota-b created
+pod/lab5-quota-b condition met
+t=36s | После освобождения квоты второй Pod принят
+NAME           READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+lab5-quota-b   1/1     Running   0          0s    10.244.0.29   minikube   <none>           <none>
+Name:            lab5-budget
+Namespace:       lab5-quota
+Resource         Used   Hard
+--------         ----   ----
+limits.cpu       700m   2
+limits.memory    128Mi  1Gi
+pods             1      2
+requests.cpu     700m   1
+requests.memory  64Mi   512Mi

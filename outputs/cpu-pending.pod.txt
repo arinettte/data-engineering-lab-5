@@ -1,0 +1,2 @@
+NAME                  READY   STATUS    RESTARTS   AGE   IP       NODE     NOMINATED NODE   READINESS GATES
+lab5-cpu-wait-xmwm4   0/1     Pending   0          3s    <none>   <none>   <none>           <none>

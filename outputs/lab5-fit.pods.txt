@@ -1,0 +1,2 @@
+NAME             READY   STATUS      RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+lab5-fit-jr8tf   0/1     Completed   0          10s   10.244.0.7   minikube   <none>           <none>

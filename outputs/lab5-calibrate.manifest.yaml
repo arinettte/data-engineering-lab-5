@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lab5-calibrate
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: data-engineering-lab-5:local
+          imagePullPolicy: Never
+          command: ["python", "worker.py"]
+          args: ["local", "--out", "/data/calibration.csv", "--run-id", "local"]
+          env:
+            - {name: S3_ENDPOINT, value: "http://rustfs:9000"}
+          envFrom:
+            - secretRef:
+                name: lab5-s3
+                optional: true
+          resources:
+            requests: {cpu: 500m, memory: 32Mi}
+            limits: {cpu: "1", memory: 1536Mi}
+          volumeMounts:
+            - {name: input, mountPath: /data}
+      volumes:
+        - name: input
+          persistentVolumeClaim:
+            claimName: lab5-input

@@ -1,0 +1,2 @@
+NAME             READY   STATUS      RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+lab5-oom-t5rnr   0/1     OOMKilled   0          5s    10.244.0.5   minikube   <none>           <none>

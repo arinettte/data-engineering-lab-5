@@ -1,0 +1,47 @@
+Name:             lab5-low-job
+Namespace:        lab5
+Selector:         batch.kubernetes.io/controller-uid=1ca7dadc-f03e-41aa-84aa-54e598f46758
+Labels:           batch.kubernetes.io/controller-uid=1ca7dadc-f03e-41aa-84aa-54e598f46758
+                  batch.kubernetes.io/job-name=lab5-low-job
+                  controller-uid=1ca7dadc-f03e-41aa-84aa-54e598f46758
+                  job-name=lab5-low-job
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    0
+Start Time:       Mon, 28 Dec 2026 07:52:05 +0300
+Pods Statuses:    1 Active (1 Ready) / 0 Succeeded / 0 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=1ca7dadc-f03e-41aa-84aa-54e598f46758
+           batch.kubernetes.io/job-name=lab5-low-job
+           controller-uid=1ca7dadc-f03e-41aa-84aa-54e598f46758
+           job-name=lab5-low-job
+  Containers:
+   worker:
+    Image:      data-engineering-lab-5:local
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      -u
+      -c
+    Args:
+      import time; print('started'); time.sleep(900); print('finished')
+    Limits:
+      cpu:     18550m
+      memory:  128Mi
+    Requests:
+      cpu:              18550m
+      memory:           32Mi
+    Environment:        <none>
+    Mounts:             <none>
+  Volumes:              <none>
+  Priority Class Name:  lab5-low
+  Node-Selectors:       <none>
+  Tolerations:          <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  2s    job-controller  Created pod: lab5-low-job-66tc7

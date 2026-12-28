@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!requirements.txt
+!common.py
+!mapreduce.py
+!worker.py

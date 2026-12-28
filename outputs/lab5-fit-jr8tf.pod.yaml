@@ -1,0 +1,191 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2026-12-28T04:28:47Z"
+  generateName: lab5-fit-
+  generation: 1
+  labels:
+    batch.kubernetes.io/controller-uid: f37e75bb-6201-4198-8f3e-7a30a5823557
+    batch.kubernetes.io/job-name: lab5-fit
+    controller-uid: f37e75bb-6201-4198-8f3e-7a30a5823557
+    job-name: lab5-fit
+  name: lab5-fit-jr8tf
+  namespace: lab5
+  ownerReferences:
+  - apiVersion: batch/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Job
+    name: lab5-fit
+    uid: f37e75bb-6201-4198-8f3e-7a30a5823557
+  resourceVersion: "4390"
+  uid: 5dc726c4-92f3-4be0-8718-80de867c1772
+spec:
+  containers:
+  - args:
+    - local
+    - --out
+    - /data/local_pairs.csv
+    - --run-id
+    - local
+    command:
+    - python
+    - worker.py
+    env:
+    - name: S3_ENDPOINT
+      value: http://rustfs:9000
+    envFrom:
+    - secretRef:
+        name: lab5-s3
+        optional: true
+    image: data-engineering-lab-5:local
+    imagePullPolicy: Never
+    name: worker
+    resources:
+      limits:
+        cpu: "1"
+        memory: 1296Mi
+      requests:
+        cpu: 500m
+        memory: 32Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /data
+      name: input
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-x94nl
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: minikube
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: input
+    persistentVolumeClaim:
+      claimName: lab5-input
+  - name: kube-api-access-x94nl
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: 500m
+    memory: 32Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:28:54Z"
+    message: pod sandbox is not ready
+    observedGeneration: 1
+    reason: PodSandboxNotReady
+    status: "False"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:28:47Z"
+    observedGeneration: 1
+    reason: PodCompleted
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:28:53Z"
+    observedGeneration: 1
+    reason: PodCompleted
+    status: "False"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:28:53Z"
+    observedGeneration: 1
+    reason: PodCompleted
+    status: "False"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:28:47Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 500m
+      memory: 32Mi
+    containerID: containerd://32471d37e8bd946ef7aba2a1856c166a34f6acceb04493ffa6a0f8f71ed96289
+    image: docker.io/library/data-engineering-lab-5:local
+    imageID: sha256:691b3ddbcbebd676db7606e43473f3c3d100ee98ff9818fccf2507fe0e4366c4
+    lastState: {}
+    name: worker
+    ready: false
+    resources:
+      limits:
+        cpu: "1"
+        memory: 1296Mi
+      requests:
+        cpu: 500m
+        memory: 32Mi
+    restartCount: 0
+    started: false
+    state:
+      terminated:
+        containerID: containerd://32471d37e8bd946ef7aba2a1856c166a34f6acceb04493ffa6a0f8f71ed96289
+        exitCode: 0
+        finishedAt: "2026-12-28T04:28:53Z"
+        reason: Completed
+        startedAt: "2026-12-28T04:28:47Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /data
+      name: input
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-x94nl
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.49.2
+  hostIPs:
+  - ip: 192.168.49.2
+  observedGeneration: 1
+  phase: Succeeded
+  podIP: 10.244.0.7
+  podIPs:
+  - ip: 10.244.0.7
+  qosClass: Burstable
+  resources:
+    limits:
+      cpu: "1"
+      memory: 1296Mi
+    requests:
+      cpu: 489m
+      memory: 32Mi
+  startTime: "2026-12-28T04:28:47Z"

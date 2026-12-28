@@ -1,0 +1,68 @@
+Name:                 lab5-low-job-66tc7
+Namespace:            lab5
+Priority:             -1000
+Priority Class Name:  lab5-low
+Service Account:      default
+Node:                 minikube/192.168.49.2
+Start Time:           Mon, 28 Dec 2026 07:52:05 +0300
+Labels:               batch.kubernetes.io/controller-uid=1ca7dadc-f03e-41aa-84aa-54e598f46758
+                      batch.kubernetes.io/job-name=lab5-low-job
+                      controller-uid=1ca7dadc-f03e-41aa-84aa-54e598f46758
+                      job-name=lab5-low-job
+Annotations:          <none>
+Status:               Running
+IP:                   10.244.0.26
+IPs:
+  IP:           10.244.0.26
+Controlled By:  Job/lab5-low-job
+Containers:
+  worker:
+    Container ID:  containerd://e728ff29e8aead6a49d355b1ccf6cf0389a8623332a96d991fa536b3cf1d29b1
+    Image:         data-engineering-lab-5:local
+    Image ID:      sha256:691b3ddbcbebd676db7606e43473f3c3d100ee98ff9818fccf2507fe0e4366c4
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      python
+      -u
+      -c
+    Args:
+      import time; print('started'); time.sleep(900); print('finished')
+    State:          Running
+      Started:      Mon, 28 Dec 2026 07:52:05 +0300
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     18550m
+      memory:  128Mi
+    Requests:
+      cpu:        18550m
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-mcgsf (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-mcgsf:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  2s    default-scheduler  Successfully assigned lab5/lab5-low-job-66tc7 to minikube
+  Normal  Pulled     2s    kubelet            spec.containers{worker}: Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+  Normal  Created    2s    kubelet            spec.containers{worker}: Container created
+  Normal  Started    2s    kubelet            spec.containers{worker}: Container started

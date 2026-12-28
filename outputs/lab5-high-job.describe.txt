@@ -1,0 +1,50 @@
+Name:             lab5-high-job
+Namespace:        lab5
+Selector:         batch.kubernetes.io/controller-uid=fb104436-4b0f-48ea-a0c4-dca5c87e95ed
+Labels:           batch.kubernetes.io/controller-uid=fb104436-4b0f-48ea-a0c4-dca5c87e95ed
+                  batch.kubernetes.io/job-name=lab5-high-job
+                  controller-uid=fb104436-4b0f-48ea-a0c4-dca5c87e95ed
+                  job-name=lab5-high-job
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    0
+Start Time:       Mon, 28 Dec 2026 07:52:09 +0300
+Completed At:     Mon, 28 Dec 2026 07:52:44 +0300
+Duration:         35s
+Pods Statuses:    0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=fb104436-4b0f-48ea-a0c4-dca5c87e95ed
+           batch.kubernetes.io/job-name=lab5-high-job
+           controller-uid=fb104436-4b0f-48ea-a0c4-dca5c87e95ed
+           job-name=lab5-high-job
+  Containers:
+   worker:
+    Image:      data-engineering-lab-5:local
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      -u
+      -c
+    Args:
+      import time; print('started'); time.sleep(30); print('finished')
+    Limits:
+      cpu:     1
+      memory:  128Mi
+    Requests:
+      cpu:              1
+      memory:           32Mi
+    Environment:        <none>
+    Mounts:             <none>
+  Volumes:              <none>
+  Priority Class Name:  lab5-high
+  Node-Selectors:       <none>
+  Tolerations:          <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  37s   job-controller  Created pod: lab5-high-job-52zdn
+  Normal  Completed         2s    job-controller  Job completed

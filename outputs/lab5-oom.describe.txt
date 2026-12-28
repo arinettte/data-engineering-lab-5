@@ -1,0 +1,58 @@
+Name:             lab5-oom
+Namespace:        lab5
+Selector:         batch.kubernetes.io/controller-uid=71082453-a1df-48e8-9c4d-7014159838f4
+Labels:           batch.kubernetes.io/controller-uid=71082453-a1df-48e8-9c4d-7014159838f4
+                  batch.kubernetes.io/job-name=lab5-oom
+                  controller-uid=71082453-a1df-48e8-9c4d-7014159838f4
+                  job-name=lab5-oom
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    0
+Start Time:       Mon, 28 Dec 2026 07:28:25 +0300
+Pods Statuses:    0 Active (0 Ready) / 0 Succeeded / 1 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=71082453-a1df-48e8-9c4d-7014159838f4
+           batch.kubernetes.io/job-name=lab5-oom
+           controller-uid=71082453-a1df-48e8-9c4d-7014159838f4
+           job-name=lab5-oom
+  Containers:
+   worker:
+    Image:      data-engineering-lab-5:local
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      worker.py
+    Args:
+      local
+      --out
+      /data/oom.csv
+      --run-id
+      local
+    Limits:
+      cpu:     1
+      memory:  64Mi
+    Requests:
+      cpu:     500m
+      memory:  32Mi
+    Environment Variables from:
+      lab5-s3  Secret  Optional: true
+    Environment:
+      S3_ENDPOINT:  http://rustfs:9000
+    Mounts:
+      /data from input (rw)
+  Volumes:
+   input:
+    Type:          PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:     lab5-input
+    ReadOnly:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type     Reason                Age   From            Message
+  ----     ------                ----  ----            -------
+  Normal   SuccessfulCreate      6s    job-controller  Created pod: lab5-oom-t5rnr
+  Warning  BackoffLimitExceeded  3s    job-controller  Job has reached the specified backoff limit

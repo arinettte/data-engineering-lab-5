@@ -1,0 +1,81 @@
+Name:             lab5-oom-t5rnr
+Namespace:        lab5
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Mon, 28 Dec 2026 07:28:25 +0300
+Labels:           batch.kubernetes.io/controller-uid=71082453-a1df-48e8-9c4d-7014159838f4
+                  batch.kubernetes.io/job-name=lab5-oom
+                  controller-uid=71082453-a1df-48e8-9c4d-7014159838f4
+                  job-name=lab5-oom
+Annotations:      <none>
+Status:           Failed
+IP:               10.244.0.5
+IPs:
+  IP:           10.244.0.5
+Controlled By:  Job/lab5-oom
+Containers:
+  worker:
+    Container ID:  containerd://9062645bf469dc5c34182938d451a5d57394bcc839ad8296fcb44a0144030cf7
+    Image:         data-engineering-lab-5:local
+    Image ID:      sha256:691b3ddbcbebd676db7606e43473f3c3d100ee98ff9818fccf2507fe0e4366c4
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      python
+      worker.py
+    Args:
+      local
+      --out
+      /data/oom.csv
+      --run-id
+      local
+    State:          Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Mon, 28 Dec 2026 07:28:26 +0300
+      Finished:     Mon, 28 Dec 2026 07:28:26 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  64Mi
+    Requests:
+      cpu:     500m
+      memory:  32Mi
+    Environment Variables from:
+      lab5-s3  Secret  Optional: true
+    Environment:
+      S3_ENDPOINT:  http://rustfs:9000
+    Mounts:
+      /data from input (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-5tggd (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  input:
+    Type:       PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:  lab5-input
+    ReadOnly:   false
+  kube-api-access-5tggd:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  6s    default-scheduler  Successfully assigned lab5/lab5-oom-t5rnr to minikube
+  Normal  Pulled     6s    kubelet            spec.containers{worker}: Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+  Normal  Created    6s    kubelet            spec.containers{worker}: Container created
+  Normal  Started    5s    kubelet            spec.containers{worker}: Container started

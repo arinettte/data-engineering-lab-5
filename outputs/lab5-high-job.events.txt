@@ -1,0 +1,153 @@
+LAST SEEN   TYPE      REASON                  OBJECT                               MESSAGE
+48m         Warning   FailedScheduling        pod/lab5-data                        0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+48m         Normal    ProvisioningSucceeded   persistentvolumeclaim/lab5-input     Successfully provisioned volume pvc-6eb3f36f-bc26-4554-8983-ae7623d7a532
+48m         Normal    Provisioning            persistentvolumeclaim/lab5-input     External provisioner is provisioning volume for claim "lab5/lab5-input"
+48m         Normal    ExternalProvisioning    persistentvolumeclaim/lab5-input     Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+48m         Normal    Scheduled               pod/lab5-data                        Successfully assigned lab5/lab5-data to minikube
+48m         Normal    Started                 pod/lab5-data                        Container started
+48m         Normal    Created                 pod/lab5-data                        Container created
+48m         Normal    Pulled                  pod/lab5-data                        Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+24m         Normal    SuccessfulCreate        job/lab5-oom                         Created pod: lab5-oom-t5rnr
+24m         Normal    Scheduled               pod/lab5-oom-t5rnr                   Successfully assigned lab5/lab5-oom-t5rnr to minikube
+24m         Normal    Pulled                  pod/lab5-oom-t5rnr                   Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+24m         Normal    Created                 pod/lab5-oom-t5rnr                   Container created
+24m         Normal    Started                 pod/lab5-oom-t5rnr                   Container started
+24m         Warning   BackoffLimitExceeded    job/lab5-oom                         Job has reached the specified backoff limit
+24m         Normal    SuccessfulCreate        job/lab5-calibrate                   Created pod: lab5-calibrate-mcd9b
+24m         Normal    Scheduled               pod/lab5-calibrate-mcd9b             Successfully assigned lab5/lab5-calibrate-mcd9b to minikube
+24m         Normal    Created                 pod/lab5-calibrate-mcd9b             Container created
+24m         Normal    Started                 pod/lab5-calibrate-mcd9b             Container started
+24m         Normal    Pulled                  pod/lab5-calibrate-mcd9b             Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+24m         Normal    Completed               job/lab5-calibrate                   Job completed
+24m         Normal    Created                 pod/lab5-fit-jr8tf                   Container created
+24m         Normal    SuccessfulCreate        job/lab5-fit                         Created pod: lab5-fit-jr8tf
+24m         Normal    Started                 pod/lab5-fit-jr8tf                   Container started
+24m         Normal    Scheduled               pod/lab5-fit-jr8tf                   Successfully assigned lab5/lab5-fit-jr8tf to minikube
+24m         Normal    Pulled                  pod/lab5-fit-jr8tf                   Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+23m         Normal    Completed               job/lab5-fit                         Job completed
+13m         Normal    Pulled                  pod/rustfs-b68b9cc5d-wkhcw           Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+13m         Normal    ScalingReplicaSet       deployment/rustfs                    Scaled up replica set rustfs-b68b9cc5d from 0 to 1
+13m         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk0   Successfully provisioned volume pvc-532c1da3-bc5e-401c-b443-ff8f907ba8d6
+13m         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk1   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+13m         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk0   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+13m         Normal    SuccessfulCreate        replicaset/rustfs-b68b9cc5d          Created pod: rustfs-b68b9cc5d-wkhcw
+13m         Normal    Provisioning            persistentvolumeclaim/rustfs-disk0   External provisioner is provisioning volume for claim "lab5/rustfs-disk0"
+13m         Normal    Provisioning            persistentvolumeclaim/rustfs-disk3   External provisioner is provisioning volume for claim "lab5/rustfs-disk3"
+13m         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk3   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+13m         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk2   Successfully provisioned volume pvc-c3a2813d-314f-470e-a09e-618b9bf669fb
+13m         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk2   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+13m         Normal    Provisioning            persistentvolumeclaim/rustfs-disk1   External provisioner is provisioning volume for claim "lab5/rustfs-disk1"
+13m         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk1   Successfully provisioned volume pvc-c9c9ae6a-de3c-400d-a198-7d100a032f51
+13m         Normal    Provisioning            persistentvolumeclaim/rustfs-disk2   External provisioner is provisioning volume for claim "lab5/rustfs-disk2"
+13m         Normal    Created                 pod/rustfs-b68b9cc5d-wkhcw           Container created
+13m         Warning   FailedScheduling        pod/rustfs-b68b9cc5d-wkhcw           0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+13m         Normal    Scheduled               pod/rustfs-b68b9cc5d-wkhcw           Successfully assigned lab5/rustfs-b68b9cc5d-wkhcw to minikube
+13m         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk3   Successfully provisioned volume pvc-22229117-cedc-40d0-99d5-09fcff7469f4
+13m         Normal    Pulling                 pod/rustfs-b68b9cc5d-wkhcw           Pulling image "rustfs/rustfs@sha256:7e948dad4748bda48f8985fda7195f8cf2e4259427011f6120acc2c9acf51587"
+13m         Normal    Started                 pod/rustfs-b68b9cc5d-wkhcw           Container started
+12m         Normal    Started                 pod/rustfs-b68b9cc5d-wkhcw           Container started
+12m         Normal    Created                 pod/rustfs-b68b9cc5d-wkhcw           Container created
+12m         Normal    Pulled                  pod/rustfs-b68b9cc5d-wkhcw           Successfully pulled image "rustfs/rustfs@sha256:7e948dad4748bda48f8985fda7195f8cf2e4259427011f6120acc2c9acf51587" in 55.686s (55.686s including waiting). Image size: 114580688 bytes.
+12m         Normal    Pulled                  pod/lab5-upload-s7p5h                Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+12m         Normal    SuccessfulCreate        job/lab5-upload                      Created pod: lab5-upload-s7p5h
+12m         Normal    Created                 pod/lab5-upload-s7p5h                Container created
+12m         Normal    Scheduled               pod/lab5-upload-s7p5h                Successfully assigned lab5/lab5-upload-s7p5h to minikube
+12m         Normal    Started                 pod/lab5-upload-s7p5h                Container started
+11m         Normal    Completed               job/lab5-upload                      Job completed
+11m         Normal    Started                 pod/lab5-map-0-l5btf                 Container started
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-3-8z6tv
+11m         Normal    Created                 pod/lab5-map-1-bnqz5                 Container created
+11m         Normal    Pulled                  pod/lab5-map-1-bnqz5                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Scheduled               pod/lab5-map-1-bnqz5                 Successfully assigned lab5/lab5-map-1-bnqz5 to minikube
+11m         Normal    Started                 pod/lab5-map-3-8z6tv                 Container started
+11m         Normal    Created                 pod/lab5-map-0-l5btf                 Container created
+11m         Normal    Pulled                  pod/lab5-map-0-l5btf                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Scheduled               pod/lab5-map-0-l5btf                 Successfully assigned lab5/lab5-map-0-l5btf to minikube
+11m         Normal    Started                 pod/lab5-map-1-bnqz5                 Container started
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-1-bnqz5
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-2-866gf
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-0-l5btf
+11m         Normal    Scheduled               pod/lab5-map-2-866gf                 Successfully assigned lab5/lab5-map-2-866gf to minikube
+11m         Normal    Pulled                  pod/lab5-map-2-866gf                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Created                 pod/lab5-map-2-866gf                 Container created
+11m         Normal    Started                 pod/lab5-map-2-866gf                 Container started
+11m         Normal    Scheduled               pod/lab5-map-3-8z6tv                 Successfully assigned lab5/lab5-map-3-8z6tv to minikube
+11m         Normal    Pulled                  pod/lab5-map-3-8z6tv                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Created                 pod/lab5-map-3-8z6tv                 Container created
+11m         Normal    Scheduled               pod/lab5-map-7-7c6pk                 Successfully assigned lab5/lab5-map-7-7c6pk to minikube
+11m         Normal    Scheduled               pod/lab5-map-6-d2rxh                 Successfully assigned lab5/lab5-map-6-d2rxh to minikube
+11m         Normal    Pulled                  pod/lab5-map-4-mh2xt                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-6-d2rxh
+11m         Normal    Pulled                  pod/lab5-map-5-4pfkc                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Scheduled               pod/lab5-map-4-mh2xt                 Successfully assigned lab5/lab5-map-4-mh2xt to minikube
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-5-4pfkc
+11m         Normal    Created                 pod/lab5-map-5-4pfkc                 Container created
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-7-7c6pk
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-4-mh2xt
+11m         Normal    Pulled                  pod/lab5-map-6-d2rxh                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Created                 pod/lab5-map-6-d2rxh                 Container created
+11m         Normal    Created                 pod/lab5-map-4-mh2xt                 Container created
+11m         Normal    Scheduled               pod/lab5-map-5-4pfkc                 Successfully assigned lab5/lab5-map-5-4pfkc to minikube
+11m         Normal    Pulled                  pod/lab5-map-7-7c6pk                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Created                 pod/lab5-map-7-7c6pk                 Container created
+11m         Normal    Started                 pod/lab5-map-7-7c6pk                 Container started
+11m         Normal    Started                 pod/lab5-map-5-4pfkc                 Container started
+11m         Normal    Started                 pod/lab5-map-4-mh2xt                 Container started
+11m         Normal    Started                 pod/lab5-map-6-d2rxh                 Container started
+11m         Normal    Scheduled               pod/lab5-map-11-hlrf7                Successfully assigned lab5/lab5-map-11-hlrf7 to minikube
+11m         Normal    SuccessfulCreate        job/lab5-map                         Created pod: lab5-map-8-l6xrz
+11m         Normal    Pulled                  pod/lab5-map-9-wkclk                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Created                 pod/lab5-map-9-wkclk                 Container created
+11m         Normal    Scheduled               pod/lab5-map-10-whttw                Successfully assigned lab5/lab5-map-10-whttw to minikube
+11m         Normal    Pulled                  pod/lab5-map-10-whttw                Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Created                 pod/lab5-map-10-whttw                Container created
+11m         Normal    Pulled                  pod/lab5-map-11-hlrf7                Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Scheduled               pod/lab5-map-9-wkclk                 Successfully assigned lab5/lab5-map-9-wkclk to minikube
+11m         Normal    SuccessfulCreate        job/lab5-map                         (combined from similar events): Created pod: lab5-map-12-8ctbg
+11m         Normal    Created                 pod/lab5-map-8-l6xrz                 Container created
+11m         Normal    Pulled                  pod/lab5-map-8-l6xrz                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Scheduled               pod/lab5-map-8-l6xrz                 Successfully assigned lab5/lab5-map-8-l6xrz to minikube
+11m         Normal    Started                 pod/lab5-map-11-hlrf7                Container started
+11m         Normal    Started                 pod/lab5-map-10-whttw                Container started
+11m         Normal    Started                 pod/lab5-map-8-l6xrz                 Container started
+11m         Normal    Started                 pod/lab5-map-9-wkclk                 Container started
+11m         Normal    Created                 pod/lab5-map-11-hlrf7                Container created
+11m         Normal    Started                 pod/lab5-map-12-8ctbg                Container started
+11m         Normal    Scheduled               pod/lab5-map-12-8ctbg                Successfully assigned lab5/lab5-map-12-8ctbg to minikube
+11m         Normal    Pulled                  pod/lab5-map-12-8ctbg                Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Created                 pod/lab5-map-12-8ctbg                Container created
+11m         Normal    Completed               job/lab5-map                         Job completed
+11m         Normal    Scheduled               pod/lab5-reduce-4zjm5                Successfully assigned lab5/lab5-reduce-4zjm5 to minikube
+11m         Normal    Created                 pod/lab5-reduce-4zjm5                Container created
+11m         Normal    Started                 pod/lab5-reduce-4zjm5                Container started
+11m         Normal    SuccessfulCreate        job/lab5-reduce                      Created pod: lab5-reduce-4zjm5
+11m         Normal    Pulled                  pod/lab5-reduce-4zjm5                Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+11m         Normal    Completed               job/lab5-reduce                      Job completed
+83s         Normal    SuccessfulCreate        job/lab5-cpu-block                   Created pod: lab5-cpu-block-48gcv
+83s         Normal    Scheduled               pod/lab5-cpu-block-48gcv             Successfully assigned lab5/lab5-cpu-block-48gcv to minikube
+82s         Normal    Started                 pod/lab5-cpu-block-48gcv             Container started
+82s         Normal    Created                 pod/lab5-cpu-block-48gcv             Container created
+82s         Normal    Pulled                  pod/lab5-cpu-block-48gcv             Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+79s         Warning   FailedScheduling        pod/lab5-cpu-wait-xmwm4              0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+79s         Normal    SuccessfulCreate        job/lab5-cpu-wait                    Created pod: lab5-cpu-wait-xmwm4
+70s         Normal    Killing                 pod/lab5-cpu-block-48gcv             Stopping container worker
+68s         Normal    Scheduled               pod/lab5-cpu-wait-xmwm4              Successfully assigned lab5/lab5-cpu-wait-xmwm4 to minikube
+67s         Normal    Pulled                  pod/lab5-cpu-wait-xmwm4              Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+67s         Normal    Created                 pod/lab5-cpu-wait-xmwm4              Container created
+67s         Normal    Started                 pod/lab5-cpu-wait-xmwm4              Container started
+49s         Normal    Completed               job/lab5-cpu-wait                    Job completed
+43s         Normal    Started                 pod/lab5-low-job-66tc7               Container started
+43s         Normal    Pulled                  pod/lab5-low-job-66tc7               Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+43s         Normal    SuccessfulCreate        job/lab5-low-job                     Created pod: lab5-low-job-66tc7
+43s         Normal    Created                 pod/lab5-low-job-66tc7               Container created
+43s         Normal    Scheduled               pod/lab5-low-job-66tc7               Successfully assigned lab5/lab5-low-job-66tc7 to minikube
+39s         Warning   FailedScheduling        pod/lab5-high-job-52zdn              0/1 nodes are available: 1 Insufficient cpu. preemption: found a potential placement for pod on node minikube, preempting 1 victims
+39s         Normal    Killing                 pod/lab5-low-job-66tc7               Stopping container worker
+39s         Normal    Preempted               pod/lab5-low-job-66tc7               Preempted by pod 0942657a-ac01-4d12-8cc9-b29b44b3c74e on node minikube
+39s         Normal    SuccessfulCreate        job/lab5-high-job                    Created pod: lab5-high-job-52zdn
+37s         Normal    Created                 pod/lab5-high-job-52zdn              Container created
+37s         Normal    Started                 pod/lab5-high-job-52zdn              Container started
+37s         Normal    Scheduled               pod/lab5-high-job-52zdn              Successfully assigned lab5/lab5-high-job-52zdn to minikube
+37s         Normal    Pulled                  pod/lab5-high-job-52zdn              Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+36s         Warning   BackoffLimitExceeded    job/lab5-low-job                     Job has reached the specified backoff limit
+4s          Normal    Completed               job/lab5-high-job                    Job completed

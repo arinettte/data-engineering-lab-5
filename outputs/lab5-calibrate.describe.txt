@@ -1,0 +1,60 @@
+Name:             lab5-calibrate
+Namespace:        lab5
+Selector:         batch.kubernetes.io/controller-uid=1ccaf8d9-eb49-45f5-ae18-8c42a0891eb7
+Labels:           batch.kubernetes.io/controller-uid=1ccaf8d9-eb49-45f5-ae18-8c42a0891eb7
+                  batch.kubernetes.io/job-name=lab5-calibrate
+                  controller-uid=1ccaf8d9-eb49-45f5-ae18-8c42a0891eb7
+                  job-name=lab5-calibrate
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    0
+Start Time:       Mon, 28 Dec 2026 07:28:33 +0300
+Completed At:     Mon, 28 Dec 2026 07:28:42 +0300
+Duration:         9s
+Pods Statuses:    0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=1ccaf8d9-eb49-45f5-ae18-8c42a0891eb7
+           batch.kubernetes.io/job-name=lab5-calibrate
+           controller-uid=1ccaf8d9-eb49-45f5-ae18-8c42a0891eb7
+           job-name=lab5-calibrate
+  Containers:
+   worker:
+    Image:      data-engineering-lab-5:local
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      worker.py
+    Args:
+      local
+      --out
+      /data/calibration.csv
+      --run-id
+      local
+    Limits:
+      cpu:     1
+      memory:  1536Mi
+    Requests:
+      cpu:     500m
+      memory:  32Mi
+    Environment Variables from:
+      lab5-s3  Secret  Optional: true
+    Environment:
+      S3_ENDPOINT:  http://rustfs:9000
+    Mounts:
+      /data from input (rw)
+  Volumes:
+   input:
+    Type:          PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:     lab5-input
+    ReadOnly:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  11s   job-controller  Created pod: lab5-calibrate-mcd9b
+  Normal  Completed         2s    job-controller  Job completed

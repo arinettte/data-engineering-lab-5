@@ -1,0 +1,20 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lab5-high-job
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      priorityClassName: lab5-high
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: worker
+          image: data-engineering-lab-5:local
+          imagePullPolicy: Never
+          command: ["python", "-u", "-c"]
+          args: ["import time; print('started'); time.sleep(30); print('finished')"]
+          resources:
+            requests: {cpu: 1000m, memory: 32Mi}
+            limits: {cpu: 1000m, memory: 128Mi}

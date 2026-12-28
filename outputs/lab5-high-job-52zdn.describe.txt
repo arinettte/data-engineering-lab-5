@@ -1,0 +1,72 @@
+Name:                 lab5-high-job-52zdn
+Namespace:            lab5
+Priority:             100000
+Priority Class Name:  lab5-high
+Service Account:      default
+Node:                 minikube/192.168.49.2
+Start Time:           Mon, 28 Dec 2026 07:52:11 +0300
+Labels:               batch.kubernetes.io/controller-uid=fb104436-4b0f-48ea-a0c4-dca5c87e95ed
+                      batch.kubernetes.io/job-name=lab5-high-job
+                      controller-uid=fb104436-4b0f-48ea-a0c4-dca5c87e95ed
+                      job-name=lab5-high-job
+Annotations:          <none>
+Status:               Succeeded
+IP:                   10.244.0.27
+IPs:
+  IP:           10.244.0.27
+Controlled By:  Job/lab5-high-job
+Containers:
+  worker:
+    Container ID:  containerd://cd69c1343781de334c2bc55514af7c24367140089f6948ac79562461168f3418
+    Image:         data-engineering-lab-5:local
+    Image ID:      sha256:691b3ddbcbebd676db7606e43473f3c3d100ee98ff9818fccf2507fe0e4366c4
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      python
+      -u
+      -c
+    Args:
+      import time; print('started'); time.sleep(30); print('finished')
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Mon, 28 Dec 2026 07:52:11 +0300
+      Finished:     Mon, 28 Dec 2026 07:52:41 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  128Mi
+    Requests:
+      cpu:        1
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-6str9 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-6str9:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  38s   default-scheduler  0/1 nodes are available: 1 Insufficient cpu. preemption: found a potential placement for pod on node minikube, preempting 1 victims
+  Normal   Scheduled         36s   default-scheduler  Successfully assigned lab5/lab5-high-job-52zdn to minikube
+  Normal   Pulled            36s   kubelet            spec.containers{worker}: Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+  Normal   Created           36s   kubelet            spec.containers{worker}: Container created
+  Normal   Started           36s   kubelet            spec.containers{worker}: Container started

@@ -1,0 +1,13 @@
+Пара | ДЗ 3 | results/local_pairs.csv | results/parallel_pairs.csv
+go | postgresql | 876 | 876 | 876
+docker | go | 531 | 531 | 531
+go | sql | 399 | 399 | 399
+go | kafka | 385 | 385 | 385
+go | linux | 377 | 377 | 377
+git | go | 374 | 374 | 374
+docker | postgresql | 366 | 366 | 366
+go | kubernetes | 351 | 351 | 351
+go | redis | 285 | 285 | 285
+go | rabbitmq | 281 | 281 | 281
+results/local_pairs.csv: top10_match=True, full_match=True, уникальных пар=6767 (ДЗ 3: 6767)
+results/parallel_pairs.csv: top10_match=True, full_match=True, уникальных пар=6767 (ДЗ 3: 6767)

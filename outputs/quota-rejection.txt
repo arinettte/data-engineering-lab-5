@@ -1,0 +1,1 @@
+Error from server (Forbidden): error when creating "outputs/lab5-quota-b.manifest.yaml": pods "lab5-quota-b" is forbidden: exceeded quota: lab5-budget, requested: requests.cpu=700m, used: requests.cpu=700m, limited: requests.cpu=1

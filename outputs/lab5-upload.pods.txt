@@ -1,0 +1,2 @@
+NAME                READY   STATUS      RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+lab5-upload-s7p5h   0/1     Completed   0          21s   10.244.0.9   minikube   <none>           <none>

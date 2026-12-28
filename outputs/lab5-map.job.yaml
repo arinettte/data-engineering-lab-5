@@ -1,0 +1,87 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"batch/v1","kind":"Job","metadata":{"annotations":{},"name":"lab5-map","namespace":"lab5"},"spec":{"backoffLimit":2,"completionMode":"Indexed","completions":13,"parallelism":4,"template":{"spec":{"containers":[{"command":["python","worker.py","map"],"env":[{"name":"S3_ENDPOINT","value":"http://rustfs:9000"},{"name":"RUN_ID","value":"5eba2d086add"}],"envFrom":[{"secretRef":{"name":"lab5-s3"}}],"image":"data-engineering-lab-5:local","imagePullPolicy":"Never","name":"worker","resources":{"limits":{"cpu":"1","memory":"768Mi"},"requests":{"cpu":"250m","memory":"128Mi"}}}],"restartPolicy":"Never"}}}}
+  creationTimestamp: "2026-12-28T04:41:03Z"
+  generation: 1
+  labels:
+    batch.kubernetes.io/controller-uid: 5c2d66f9-dca4-44fd-b5eb-a2244e5a1ee3
+    batch.kubernetes.io/job-name: lab5-map
+    controller-uid: 5c2d66f9-dca4-44fd-b5eb-a2244e5a1ee3
+    job-name: lab5-map
+  name: lab5-map
+  namespace: lab5
+  resourceVersion: "5360"
+  uid: 5c2d66f9-dca4-44fd-b5eb-a2244e5a1ee3
+spec:
+  backoffLimit: 2
+  completionMode: Indexed
+  completions: 13
+  manualSelector: false
+  parallelism: 4
+  podReplacementPolicy: TerminatingOrFailed
+  selector:
+    matchLabels:
+      batch.kubernetes.io/controller-uid: 5c2d66f9-dca4-44fd-b5eb-a2244e5a1ee3
+  suspend: false
+  template:
+    metadata:
+      labels:
+        batch.kubernetes.io/controller-uid: 5c2d66f9-dca4-44fd-b5eb-a2244e5a1ee3
+        batch.kubernetes.io/job-name: lab5-map
+        controller-uid: 5c2d66f9-dca4-44fd-b5eb-a2244e5a1ee3
+        job-name: lab5-map
+    spec:
+      containers:
+      - command:
+        - python
+        - worker.py
+        - map
+        env:
+        - name: S3_ENDPOINT
+          value: http://rustfs:9000
+        - name: RUN_ID
+          value: 5eba2d086add
+        envFrom:
+        - secretRef:
+            name: lab5-s3
+        image: data-engineering-lab-5:local
+        imagePullPolicy: Never
+        name: worker
+        resources:
+          limits:
+            cpu: "1"
+            memory: 768Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Never
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  completedIndexes: 0-12
+  completionTime: "2026-12-28T04:41:23Z"
+  conditions:
+  - lastProbeTime: "2026-12-28T04:41:23Z"
+    lastTransitionTime: "2026-12-28T04:41:23Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: SuccessCriteriaMet
+  - lastProbeTime: "2026-12-28T04:41:24Z"
+    lastTransitionTime: "2026-12-28T04:41:24Z"
+    message: Reached expected number of succeeded pods
+    reason: CompletionsReached
+    status: "True"
+    type: Complete
+  ready: 0
+  startTime: "2026-12-28T04:41:03Z"
+  succeeded: 13
+  terminating: 0
+  uncountedTerminatedPods: {}

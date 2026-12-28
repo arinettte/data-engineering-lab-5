@@ -1,0 +1,65 @@
+job.batch/lab5-oom created
+t=7s | lab5-oom: Failed
+NAME             READY   STATUS      RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+lab5-oom-t5rnr   0/1     OOMKilled   0          5s    10.244.0.5   minikube   <none>           <none>
+reason=OOMKilled exitCode=137
+job.batch/lab5-calibrate created
+t=20s | lab5-calibrate: Complete
+NAME                   READY   STATUS      RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+lab5-calibrate-mcd9b   0/1     Completed   0          11s   10.244.0.6   minikube   <none>           <none>
+mode=local
+Чанк 0: записей=18088, вакансий варианта=195
+Чанк 1: записей=18173, вакансий варианта=195
+Чанк 2: записей=18593, вакансий варианта=158
+Чанк 3: записей=18241, вакансий варианта=209
+Чанк 4: записей=18419, вакансий варианта=202
+Чанк 5: записей=18343, вакансий варианта=234
+Чанк 6: записей=18140, вакансий варианта=267
+Чанк 7: записей=18545, вакансий варианта=189
+Чанк 8: записей=17780, вакансий варианта=166
+Чанк 9: записей=18337, вакансий варианта=159
+Чанк 10: записей=17792, вакансий варианта=236
+Чанк 11: записей=17693, вакансий варианта=176
+Чанк 12: записей=11244, вакансий варианта=160
+Записей: 229388; вакансий варианта: 2546; с навыками: 1887
+elapsed_seconds=5.674
+memory_limit_bytes=1610612736
+memory_peak_source=/sys/fs/cgroup/memory.peak
+memory_peak_bytes=1083543552
+peak_bytes=1083543552; calculated_limit_mib=1296
+job.batch/lab5-fit created
+t=34s | lab5-fit: Complete
+NAME             READY   STATUS      RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+lab5-fit-jr8tf   0/1     Completed   0          10s   10.244.0.7   minikube   <none>           <none>
+mode=local
+Чанк 0: записей=18088, вакансий варианта=195
+Чанк 1: записей=18173, вакансий варианта=195
+Чанк 2: записей=18593, вакансий варианта=158
+Чанк 3: записей=18241, вакансий варианта=209
+Чанк 4: записей=18419, вакансий варианта=202
+Чанк 5: записей=18343, вакансий варианта=234
+Чанк 6: записей=18140, вакансий варианта=267
+Чанк 7: записей=18545, вакансий варианта=189
+Чанк 8: записей=17780, вакансий варианта=166
+Чанк 9: записей=18337, вакансий варианта=159
+Чанк 10: записей=17792, вакансий варианта=236
+Чанк 11: записей=17693, вакансий варианта=176
+Чанк 12: записей=11244, вакансий варианта=160
+Записей: 229388; вакансий варианта: 2546; с навыками: 1887
+elapsed_seconds=5.649
+memory_limit_bytes=1358954496
+memory_peak_source=/sys/fs/cgroup/memory.peak
+memory_peak_bytes=321368064
+Пара | ДЗ 3 | results/local_pairs.csv
+go | postgresql | 876 | 876
+docker | go | 531 | 531
+go | sql | 399 | 399
+go | kafka | 385 | 385
+go | linux | 377 | 377
+git | go | 374 | 374
+docker | postgresql | 366 | 366
+go | kubernetes | 351 | 351
+go | redis | 285 | 285
+go | rabbitmq | 281 | 281
+results/local_pairs.csv: top10_match=True, full_match=True, уникальных пар=6767 (ДЗ 3: 6767)
+t=36s | Эксперимент с памятью завершён

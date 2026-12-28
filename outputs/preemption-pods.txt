@@ -1,0 +1,23 @@
+NAME                     READY   STATUS      RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+lab5-calibrate-mcd9b     0/1     Completed   0          23m   10.244.0.6    minikube   <none>           <none>
+lab5-cpu-wait-xmwm4      0/1     Completed   0          43s   10.244.0.25   minikube   <none>           <none>
+lab5-data                1/1     Running     0          47m   10.244.0.4    minikube   <none>           <none>
+lab5-fit-jr8tf           0/1     Completed   0          23m   10.244.0.7    minikube   <none>           <none>
+lab5-high-job-52zdn      1/1     Running     0          3s    10.244.0.27   minikube   <none>           <none>
+lab5-map-0-l5btf         0/1     Completed   0          11m   10.244.0.10   minikube   <none>           <none>
+lab5-map-1-bnqz5         0/1     Completed   0          11m   10.244.0.12   minikube   <none>           <none>
+lab5-map-10-whttw        0/1     Completed   0          10m   10.244.0.19   minikube   <none>           <none>
+lab5-map-11-hlrf7        0/1     Completed   0          10m   10.244.0.21   minikube   <none>           <none>
+lab5-map-12-8ctbg        0/1     Completed   0          10m   10.244.0.22   minikube   <none>           <none>
+lab5-map-2-866gf         0/1     Completed   0          11m   10.244.0.11   minikube   <none>           <none>
+lab5-map-3-8z6tv         0/1     Completed   0          11m   10.244.0.13   minikube   <none>           <none>
+lab5-map-4-mh2xt         0/1     Completed   0          11m   10.244.0.14   minikube   <none>           <none>
+lab5-map-5-4pfkc         0/1     Completed   0          11m   10.244.0.16   minikube   <none>           <none>
+lab5-map-6-d2rxh         0/1     Completed   0          11m   10.244.0.15   minikube   <none>           <none>
+lab5-map-7-7c6pk         0/1     Completed   0          11m   10.244.0.17   minikube   <none>           <none>
+lab5-map-8-l6xrz         0/1     Completed   0          10m   10.244.0.18   minikube   <none>           <none>
+lab5-map-9-wkclk         0/1     Completed   0          10m   10.244.0.20   minikube   <none>           <none>
+lab5-oom-t5rnr           0/1     OOMKilled   0          23m   10.244.0.5    minikube   <none>           <none>
+lab5-reduce-4zjm5        0/1     Completed   0          10m   10.244.0.23   minikube   <none>           <none>
+lab5-upload-s7p5h        0/1     Completed   0          11m   10.244.0.9    minikube   <none>           <none>
+rustfs-b68b9cc5d-wkhcw   1/1     Running     0          12m   10.244.0.8    minikube   <none>           <none>

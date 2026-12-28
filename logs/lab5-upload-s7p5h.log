@@ -1,0 +1,7 @@
+mode=upload
+CSV: s3://hh-lake/it_vacancies_2024.csv, размер 847619384 Б
+SHA-256: 303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65 (совпадает)
+elapsed_seconds=15.561
+memory_limit_bytes=1073741824
+memory_peak_source=/sys/fs/cgroup/memory.peak
+memory_peak_bytes=260849664

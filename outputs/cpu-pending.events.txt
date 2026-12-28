@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON             OBJECT                    MESSAGE
+1s          Warning   FailedScheduling   pod/lab5-cpu-wait-xmwm4   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.

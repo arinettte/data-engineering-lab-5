@@ -1,0 +1,9 @@
+Name:            lab5-budget
+Namespace:       lab5-quota
+Resource         Used   Hard
+--------         ----   ----
+limits.cpu       700m   2
+limits.memory    128Mi  1Gi
+pods             1      2
+requests.cpu     700m   1
+requests.memory  64Mi   512Mi

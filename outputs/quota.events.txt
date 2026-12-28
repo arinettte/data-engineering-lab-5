@@ -1,0 +1,10 @@
+LAST SEEN   TYPE     REASON      OBJECT             MESSAGE
+35s         Normal   Scheduled   pod/lab5-quota-a   Successfully assigned lab5-quota/lab5-quota-a to minikube
+34s         Normal   Pulled      pod/lab5-quota-a   Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+34s         Normal   Created     pod/lab5-quota-a   Container created
+34s         Normal   Started     pod/lab5-quota-a   Container started
+33s         Normal   Killing     pod/lab5-quota-a   Stopping container worker
+1s          Normal   Scheduled   pod/lab5-quota-b   Successfully assigned lab5-quota/lab5-quota-b to minikube
+1s          Normal   Pulled      pod/lab5-quota-b   Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+1s          Normal   Created     pod/lab5-quota-b   Container created
+1s          Normal   Started     pod/lab5-quota-b   Container started

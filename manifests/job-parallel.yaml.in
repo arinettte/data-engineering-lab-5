@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lab5-map
+spec:
+  completionMode: Indexed
+  completions: __COMPLETIONS__
+  parallelism: 4
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: data-engineering-lab-5:local
+          imagePullPolicy: Never
+          command: ["python", "worker.py", "map"]
+          env:
+            - {name: S3_ENDPOINT, value: "http://rustfs:9000"}
+            - {name: RUN_ID, value: "__RUN__"}
+          envFrom:
+            - secretRef: {name: lab5-s3}
+          resources:
+            requests: {cpu: 250m, memory: 128Mi}
+            limits: {cpu: "1", memory: 768Mi}

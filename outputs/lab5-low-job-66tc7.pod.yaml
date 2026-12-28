@@ -1,0 +1,168 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  creationTimestamp: "2026-12-28T04:52:05Z"
+  finalizers:
+  - batch.kubernetes.io/job-tracking
+  generateName: lab5-low-job-
+  generation: 1
+  labels:
+    batch.kubernetes.io/controller-uid: 1ca7dadc-f03e-41aa-84aa-54e598f46758
+    batch.kubernetes.io/job-name: lab5-low-job
+    controller-uid: 1ca7dadc-f03e-41aa-84aa-54e598f46758
+    job-name: lab5-low-job
+  name: lab5-low-job-66tc7
+  namespace: lab5
+  ownerReferences:
+  - apiVersion: batch/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Job
+    name: lab5-low-job
+    uid: 1ca7dadc-f03e-41aa-84aa-54e598f46758
+  resourceVersion: "6020"
+  uid: 6f31cc47-3320-4248-9501-ea51c445d512
+spec:
+  containers:
+  - args:
+    - import time; print('started'); time.sleep(900); print('finished')
+    command:
+    - python
+    - -u
+    - -c
+    image: data-engineering-lab-5:local
+    imagePullPolicy: Never
+    name: worker
+    resources:
+      limits:
+        cpu: 18550m
+        memory: 128Mi
+      requests:
+        cpu: 18550m
+        memory: 32Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-mcgsf
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: minikube
+  preemptionPolicy: PreemptLowerPriority
+  priority: -1000
+  priorityClassName: lab5-low
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 1
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-mcgsf
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: 18550m
+    memory: 32Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:52:05Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:52:05Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:52:05Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:52:05Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-28T04:52:05Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 18550m
+      memory: 32Mi
+    containerID: containerd://e728ff29e8aead6a49d355b1ccf6cf0389a8623332a96d991fa536b3cf1d29b1
+    image: docker.io/library/data-engineering-lab-5:local
+    imageID: sha256:691b3ddbcbebd676db7606e43473f3c3d100ee98ff9818fccf2507fe0e4366c4
+    lastState: {}
+    name: worker
+    ready: true
+    resources:
+      limits:
+        cpu: 18550m
+        memory: 128Mi
+      requests:
+        cpu: 18550m
+        memory: 32Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-28T04:52:05Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        uid: 0
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-mcgsf
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 192.168.49.2
+  hostIPs:
+  - ip: 192.168.49.2
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.244.0.26
+  podIPs:
+  - ip: 10.244.0.26
+  qosClass: Burstable
+  resources:
+    limits:
+      cpu: 18550m
+      memory: 128Mi
+    requests:
+      cpu: 18550m
+      memory: 32Mi
+  startTime: "2026-12-28T04:52:05Z"

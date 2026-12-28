@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: __NAME__
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: data-engineering-lab-5:local
+          imagePullPolicy: Never
+          command: ["python", "worker.py"]
+          args: ["__MODE__", "--out", "/data/__OUT__", "--run-id", "__RUN__"]
+          env:
+            - {name: S3_ENDPOINT, value: "http://rustfs:9000"}
+          envFrom:
+            - secretRef:
+                name: lab5-s3
+                optional: true
+          resources:
+            requests: {cpu: 500m, memory: __REQUEST__Mi}
+            limits: {cpu: "1", memory: __LIMIT__Mi}
+          volumeMounts:
+            - {name: input, mountPath: /data}
+      volumes:
+        - name: input
+          persistentVolumeClaim:
+            claimName: lab5-input

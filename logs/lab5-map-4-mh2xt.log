@@ -1,0 +1,6 @@
+mode=map
+Чанк 4: байты [268435456, 335544320), записей=18419, вакансий варианта=202, пар=1174; s3://hh-lake/lab5/5eba2d086add/parts/004.json
+elapsed_seconds=2.148
+memory_limit_bytes=805306368
+memory_peak_source=/sys/fs/cgroup/memory.peak
+memory_peak_bytes=276361216

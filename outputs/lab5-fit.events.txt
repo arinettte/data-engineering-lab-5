@@ -1,0 +1,27 @@
+LAST SEEN   TYPE      REASON                  OBJECT                             MESSAGE
+24m         Normal    Provisioning            persistentvolumeclaim/lab5-input   External provisioner is provisioning volume for claim "lab5/lab5-input"
+24m         Normal    ProvisioningSucceeded   persistentvolumeclaim/lab5-input   Successfully provisioned volume pvc-6eb3f36f-bc26-4554-8983-ae7623d7a532
+24m         Normal    ExternalProvisioning    persistentvolumeclaim/lab5-input   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+24m         Normal    Scheduled               pod/lab5-data                      Successfully assigned lab5/lab5-data to minikube
+24m         Warning   FailedScheduling        pod/lab5-data                      0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+24m         Normal    Pulled                  pod/lab5-data                      Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+24m         Normal    Started                 pod/lab5-data                      Container started
+24m         Normal    Created                 pod/lab5-data                      Container created
+34s         Normal    Scheduled               pod/lab5-oom-t5rnr                 Successfully assigned lab5/lab5-oom-t5rnr to minikube
+34s         Normal    Created                 pod/lab5-oom-t5rnr                 Container created
+34s         Normal    SuccessfulCreate        job/lab5-oom                       Created pod: lab5-oom-t5rnr
+34s         Normal    Pulled                  pod/lab5-oom-t5rnr                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+33s         Normal    Started                 pod/lab5-oom-t5rnr                 Container started
+31s         Warning   BackoffLimitExceeded    job/lab5-oom                       Job has reached the specified backoff limit
+26s         Normal    SuccessfulCreate        job/lab5-calibrate                 Created pod: lab5-calibrate-mcd9b
+26s         Normal    Scheduled               pod/lab5-calibrate-mcd9b           Successfully assigned lab5/lab5-calibrate-mcd9b to minikube
+25s         Normal    Created                 pod/lab5-calibrate-mcd9b           Container created
+25s         Normal    Started                 pod/lab5-calibrate-mcd9b           Container started
+25s         Normal    Pulled                  pod/lab5-calibrate-mcd9b           Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+17s         Normal    Completed               job/lab5-calibrate                 Job completed
+12s         Normal    Started                 pod/lab5-fit-jr8tf                 Container started
+12s         Normal    Pulled                  pod/lab5-fit-jr8tf                 Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+12s         Normal    SuccessfulCreate        job/lab5-fit                       Created pod: lab5-fit-jr8tf
+12s         Normal    Created                 pod/lab5-fit-jr8tf                 Container created
+12s         Normal    Scheduled               pod/lab5-fit-jr8tf                 Successfully assigned lab5/lab5-fit-jr8tf to minikube
+4s          Normal    Completed               job/lab5-fit                       Job completed

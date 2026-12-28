@@ -1,0 +1,53 @@
+Name:                 lab5-cpu-wait-xmwm4
+Namespace:            lab5
+Priority:             -1000
+Priority Class Name:  lab5-low
+Service Account:      default
+Node:                 <none>
+Labels:               batch.kubernetes.io/controller-uid=2bbb500c-66f5-4779-9dc0-cc667557f6dc
+                      batch.kubernetes.io/job-name=lab5-cpu-wait
+                      controller-uid=2bbb500c-66f5-4779-9dc0-cc667557f6dc
+                      job-name=lab5-cpu-wait
+Annotations:          <none>
+Status:               Pending
+IP:                   
+IPs:                  <none>
+Controlled By:        Job/lab5-cpu-wait
+Containers:
+  worker:
+    Image:      data-engineering-lab-5:local
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      -u
+      -c
+    Args:
+      import time; print('started'); time.sleep(15); print('finished')
+    Limits:
+      cpu:     1
+      memory:  128Mi
+    Requests:
+      cpu:        1
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-45c7r (ro)
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:
+  kube-api-access-45c7r:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  4s    default-scheduler  0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.

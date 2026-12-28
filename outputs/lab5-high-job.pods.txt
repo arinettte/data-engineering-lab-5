@@ -1,0 +1,2 @@
+NAME                  READY   STATUS      RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+lab5-high-job-52zdn   0/1     Completed   0          37s   10.244.0.27   minikube   <none>           <none>

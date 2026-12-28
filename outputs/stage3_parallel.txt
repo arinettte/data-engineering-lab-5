@@ -1,0 +1,93 @@
+secret/lab5-s3 created
+persistentvolumeclaim/rustfs-disk0 created
+persistentvolumeclaim/rustfs-disk1 created
+persistentvolumeclaim/rustfs-disk2 created
+persistentvolumeclaim/rustfs-disk3 created
+deployment.apps/rustfs created
+service/rustfs created
+Waiting for deployment "rustfs" rollout to finish: 0 of 1 updated replicas are available...
+deployment "rustfs" successfully rolled out
+NAME                         READY   STATUS      RESTARTS   AGE
+pod/lab5-calibrate-mcd9b     0/1     Completed   0          12m
+pod/lab5-data                1/1     Running     0          36m
+pod/lab5-fit-jr8tf           0/1     Completed   0          11m
+pod/lab5-oom-t5rnr           0/1     OOMKilled   0          12m
+pod/rustfs-b68b9cc5d-wkhcw   1/1     Running     0          60s
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/lab5-input     Bound    pvc-6eb3f36f-bc26-4554-8983-ae7623d7a532   2Gi        RWO            standard       <unset>                 36m
+persistentvolumeclaim/rustfs-disk0   Bound    pvc-532c1da3-bc5e-401c-b443-ff8f907ba8d6   2Gi        RWO            standard       <unset>                 60s
+persistentvolumeclaim/rustfs-disk1   Bound    pvc-c9c9ae6a-de3c-400d-a198-7d100a032f51   2Gi        RWO            standard       <unset>                 60s
+persistentvolumeclaim/rustfs-disk2   Bound    pvc-c3a2813d-314f-470e-a09e-618b9bf669fb   2Gi        RWO            standard       <unset>                 60s
+persistentvolumeclaim/rustfs-disk3   Bound    pvc-22229117-cedc-40d0-99d5-09fcff7469f4   2Gi        RWO            standard       <unset>                 60s
+
+NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
+service/rustfs   ClusterIP   10.110.211.76   <none>        9000/TCP,9001/TCP   60s
+Defaulted container "rustfs" out of: rustfs, permissions (init)
+t=62s | RustFS готов
+job.batch/lab5-upload created
+t=83s | lab5-upload: Complete
+NAME                READY   STATUS      RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+lab5-upload-s7p5h   0/1     Completed   0          21s   10.244.0.9   minikube   <none>           <none>
+mode=upload
+CSV: s3://hh-lake/it_vacancies_2024.csv, размер 847619384 Б
+SHA-256: 303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65 (совпадает)
+elapsed_seconds=15.561
+memory_limit_bytes=1073741824
+memory_peak_source=/sys/fs/cgroup/memory.peak
+memory_peak_bytes=260849664
+run=5eba2d086add; completions=13; parallelism=4
+job.batch/lab5-map created
+t=109s | lab5-map: Complete
+NAME                READY   STATUS      RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+lab5-map-0-l5btf    0/1     Completed   0          23s   10.244.0.10   minikube   <none>           <none>
+lab5-map-1-bnqz5    0/1     Completed   0          23s   10.244.0.12   minikube   <none>           <none>
+lab5-map-10-whttw   0/1     Completed   0          12s   10.244.0.19   minikube   <none>           <none>
+lab5-map-11-hlrf7   0/1     Completed   0          12s   10.244.0.21   minikube   <none>           <none>
+lab5-map-12-8ctbg   0/1     Completed   0          7s    10.244.0.22   minikube   <none>           <none>
+lab5-map-2-866gf    0/1     Completed   0          23s   10.244.0.11   minikube   <none>           <none>
+lab5-map-3-8z6tv    0/1     Completed   0          23s   10.244.0.13   minikube   <none>           <none>
+lab5-map-4-mh2xt    0/1     Completed   0          18s   10.244.0.14   minikube   <none>           <none>
+lab5-map-5-4pfkc    0/1     Completed   0          18s   10.244.0.16   minikube   <none>           <none>
+lab5-map-6-d2rxh    0/1     Completed   0          18s   10.244.0.15   minikube   <none>           <none>
+lab5-map-7-7c6pk    0/1     Completed   0          18s   10.244.0.17   minikube   <none>           <none>
+lab5-map-8-l6xrz    0/1     Completed   0          12s   10.244.0.18   minikube   <none>           <none>
+lab5-map-9-wkclk    0/1     Completed   0          12s   10.244.0.20   minikube   <none>           <none>
+job.batch/lab5-reduce created
+t=130s | lab5-reduce: Complete
+NAME                READY   STATUS      RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+lab5-reduce-4zjm5   0/1     Completed   0          6s    10.244.0.23   minikube   <none>           <none>
+mode=reduce
+Принят чанк 0: 18088 записей
+Принят чанк 1: 18173 записей
+Принят чанк 2: 18593 записей
+Принят чанк 3: 18241 записей
+Принят чанк 4: 18419 записей
+Принят чанк 5: 18343 записей
+Принят чанк 6: 18140 записей
+Принят чанк 7: 18545 записей
+Принят чанк 8: 17780 записей
+Принят чанк 9: 18337 записей
+Принят чанк 10: 17792 записей
+Принят чанк 11: 17693 записей
+Принят чанк 12: 11244 записей
+Записей: 229388; вакансий варианта: 2546; с навыками: 1887
+Результат: s3://hh-lake/lab5/5eba2d086add/mr_pairs.csv
+elapsed_seconds=0.636
+memory_limit_bytes=805306368
+memory_peak_source=/sys/fs/cgroup/memory.peak
+memory_peak_bytes=48590848
+Пара | ДЗ 3 | results/local_pairs.csv | results/parallel_pairs.csv
+go | postgresql | 876 | 876 | 876
+docker | go | 531 | 531 | 531
+go | sql | 399 | 399 | 399
+go | kafka | 385 | 385 | 385
+go | linux | 377 | 377 | 377
+git | go | 374 | 374 | 374
+docker | postgresql | 366 | 366 | 366
+go | kubernetes | 351 | 351 | 351
+go | redis | 285 | 285 | 285
+go | rabbitmq | 281 | 281 | 281
+results/local_pairs.csv: top10_match=True, full_match=True, уникальных пар=6767 (ДЗ 3: 6767)
+results/parallel_pairs.csv: top10_match=True, full_match=True, уникальных пар=6767 (ДЗ 3: 6767)
+t=135s | Параллельный расчёт завершён

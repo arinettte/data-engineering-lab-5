@@ -1,0 +1,56 @@
+LAST SEEN   TYPE      REASON                  OBJECT                               MESSAGE
+36m         Normal    ProvisioningSucceeded   persistentvolumeclaim/lab5-input     Successfully provisioned volume pvc-6eb3f36f-bc26-4554-8983-ae7623d7a532
+36m         Normal    Provisioning            persistentvolumeclaim/lab5-input     External provisioner is provisioning volume for claim "lab5/lab5-input"
+36m         Normal    ExternalProvisioning    persistentvolumeclaim/lab5-input     Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+36m         Warning   FailedScheduling        pod/lab5-data                        0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+36m         Normal    Scheduled               pod/lab5-data                        Successfully assigned lab5/lab5-data to minikube
+36m         Normal    Pulled                  pod/lab5-data                        Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+36m         Normal    Started                 pod/lab5-data                        Container started
+36m         Normal    Created                 pod/lab5-data                        Container created
+12m         Normal    Created                 pod/lab5-oom-t5rnr                   Container created
+12m         Normal    SuccessfulCreate        job/lab5-oom                         Created pod: lab5-oom-t5rnr
+12m         Normal    Scheduled               pod/lab5-oom-t5rnr                   Successfully assigned lab5/lab5-oom-t5rnr to minikube
+12m         Normal    Pulled                  pod/lab5-oom-t5rnr                   Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+12m         Normal    Started                 pod/lab5-oom-t5rnr                   Container started
+12m         Warning   BackoffLimitExceeded    job/lab5-oom                         Job has reached the specified backoff limit
+12m         Normal    SuccessfulCreate        job/lab5-calibrate                   Created pod: lab5-calibrate-mcd9b
+12m         Normal    Scheduled               pod/lab5-calibrate-mcd9b             Successfully assigned lab5/lab5-calibrate-mcd9b to minikube
+12m         Normal    Started                 pod/lab5-calibrate-mcd9b             Container started
+12m         Normal    Created                 pod/lab5-calibrate-mcd9b             Container created
+12m         Normal    Pulled                  pod/lab5-calibrate-mcd9b             Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+12m         Normal    Completed               job/lab5-calibrate                   Job completed
+12m         Normal    Scheduled               pod/lab5-fit-jr8tf                   Successfully assigned lab5/lab5-fit-jr8tf to minikube
+12m         Normal    SuccessfulCreate        job/lab5-fit                         Created pod: lab5-fit-jr8tf
+12m         Normal    Started                 pod/lab5-fit-jr8tf                   Container started
+12m         Normal    Created                 pod/lab5-fit-jr8tf                   Container created
+12m         Normal    Pulled                  pod/lab5-fit-jr8tf                   Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+12m         Normal    Completed               job/lab5-fit                         Job completed
+83s         Normal    Provisioning            persistentvolumeclaim/rustfs-disk1   External provisioner is provisioning volume for claim "lab5/rustfs-disk1"
+83s         Normal    Created                 pod/rustfs-b68b9cc5d-wkhcw           Container created
+83s         Normal    Provisioning            persistentvolumeclaim/rustfs-disk3   External provisioner is provisioning volume for claim "lab5/rustfs-disk3"
+83s         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk3   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+83s         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk2   Successfully provisioned volume pvc-c3a2813d-314f-470e-a09e-618b9bf669fb
+83s         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk2   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+83s         Warning   FailedScheduling        pod/rustfs-b68b9cc5d-wkhcw           0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. not found
+83s         Normal    Scheduled               pod/rustfs-b68b9cc5d-wkhcw           Successfully assigned lab5/rustfs-b68b9cc5d-wkhcw to minikube
+83s         Normal    Pulled                  pod/rustfs-b68b9cc5d-wkhcw           Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+83s         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk1   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+83s         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk0   Successfully provisioned volume pvc-532c1da3-bc5e-401c-b443-ff8f907ba8d6
+83s         Normal    Provisioning            persistentvolumeclaim/rustfs-disk0   External provisioner is provisioning volume for claim "lab5/rustfs-disk0"
+83s         Normal    Provisioning            persistentvolumeclaim/rustfs-disk2   External provisioner is provisioning volume for claim "lab5/rustfs-disk2"
+83s         Normal    ScalingReplicaSet       deployment/rustfs                    Scaled up replica set rustfs-b68b9cc5d from 0 to 1
+83s         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk1   Successfully provisioned volume pvc-c9c9ae6a-de3c-400d-a198-7d100a032f51
+83s         Normal    SuccessfulCreate        replicaset/rustfs-b68b9cc5d          Created pod: rustfs-b68b9cc5d-wkhcw
+83s         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-disk0   Waiting for a volume to be created either by the external provisioner 'k8s.io/minikube-hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+82s         Normal    Pulling                 pod/rustfs-b68b9cc5d-wkhcw           Pulling image "rustfs/rustfs@sha256:7e948dad4748bda48f8985fda7195f8cf2e4259427011f6120acc2c9acf51587"
+82s         Normal    Started                 pod/rustfs-b68b9cc5d-wkhcw           Container started
+83s         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-disk3   Successfully provisioned volume pvc-22229117-cedc-40d0-99d5-09fcff7469f4
+27s         Normal    Created                 pod/rustfs-b68b9cc5d-wkhcw           Container created
+27s         Normal    Started                 pod/rustfs-b68b9cc5d-wkhcw           Container started
+27s         Normal    Pulled                  pod/rustfs-b68b9cc5d-wkhcw           Successfully pulled image "rustfs/rustfs@sha256:7e948dad4748bda48f8985fda7195f8cf2e4259427011f6120acc2c9acf51587" in 55.686s (55.686s including waiting). Image size: 114580688 bytes.
+22s         Normal    SuccessfulCreate        job/lab5-upload                      Created pod: lab5-upload-s7p5h
+22s         Normal    Created                 pod/lab5-upload-s7p5h                Container created
+22s         Normal    Pulled                  pod/lab5-upload-s7p5h                Container image "data-engineering-lab-5:local" already present on machine and can be accessed by the pod
+22s         Normal    Scheduled               pod/lab5-upload-s7p5h                Successfully assigned lab5/lab5-upload-s7p5h to minikube
+21s         Normal    Started                 pod/lab5-upload-s7p5h                Container started
+3s          Normal    Completed               job/lab5-upload                      Job completed
